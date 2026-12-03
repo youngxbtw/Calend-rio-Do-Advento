@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Advento em Família</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&family=Nunito:wght@400;600;800&display=swap">
+<style>
+/* Layout: noite de inverno, cabeçalho com contador, grelha 5x5 de portas (3 colunas no telemóvel, dia 25 em linha própria), cartão de papel para cada presente. */
+:root {
+  --night: #0e2420;
+  --night-2: #16342b;
+  --pine: #1d4a3d;
+  --pine-2: #2a6350;
+  --berry: #8b2331;
+  --berry-2: #ab3342;
+  --gold: #e6b650;
+  --gold-soft: #f6df9c;
+  --snow: #f4f7f5;
+  --mist: #b9cbc3;
+  --ink: #10201c;
+  --paper: #f3f6f3;
+  --paper-ink: #17302a;
+  --paper-muted: #4d6a61;
+  --paper-gold: #86600f;
+  --line: #b7c8bf;
+  --ok: #d8eede;
+  --ok-line: #2f7d4a;
+  --bad: #f6dcdf;
+  --bad-line: #a8303f;
+  --font-display: "Mountains of Christmas", Georgia, "Times New Roman", serif;
+  --font-body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { min-height: 100%; }
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--snow);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  padding-block: 20px 40px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% -10%, rgba(230,182,80,.18), transparent 55%),
+    radial-gradient(ellipse at 50% 110%, rgba(171,51,66,.20), transparent 55%),
+    linear-gradient(180deg, var(--night), var(--night-2));
+}
+#snow { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+.wrap { position: relative; z-index: 2; max-width: 760px; margin: 0 auto; }
+
+.lights { display: flex; justify-content: space-between; padding: 0 4px; margin-bottom: 6px; }
+.lights span { width: 10px; height: 16px; border-radius: 50% 50% 55% 55%; background: var(--gold); box-shadow: 0 0 10px 2px rgba(230,182,80,.7); animation: twinkle 2.6s ease-in-out infinite; position: relative; top: 4px; }
+.lights span:nth-child(4n+1) { background: var(--berry-2); box-shadow: 0 0 10px 2px rgba(171,51,66,.8); animation-delay: .4s; }
+.lights span:nth-child(4n+2) { background: var(--gold); animation-delay: 1.1s; }
+.lights span:nth-child(4n+3) { background: #7fd1a8; box-shadow: 0 0 10px 2px rgba(127,209,168,.6); animation-delay: 1.7s; }
+.lights span:nth-child(4n) { background: var(--snow); box-shadow: 0 0 10px 2px rgba(244,247,245,.5); animation-delay: .8s; }
+.wire { height: 2px; background: var(--pine-2); border-radius: 2px; margin-bottom: 28px; opacity: .8; }
+@keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+
+header { text-align: center; margin-bottom: 30px; }
+.eyebrow { font-size: .78rem; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); font-weight: 800; margin: 0 0 6px; }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.4rem, 9vw, 3.8rem); line-height: 1.05; margin: 0 0 10px; text-wrap: balance; color: var(--snow); }
+.sub { color: var(--mist); max-width: 46ch; margin: 0 auto 22px; }
+.count { display: inline-flex; align-items: center; gap: 16px; padding: 12px 22px 12px 18px; border: 2px solid var(--gold); border-radius: 14px; background: rgba(14,36,32,.65); }
+.count .big { font-family: var(--font-display); font-weight: 700; font-size: 3.2rem; line-height: 1; color: var(--gold); font-variant-numeric: tabular-nums; }
+.count .lbl { text-align: left; font-weight: 800; line-height: 1.25; }
+.count .lbl small { display: block; font-weight: 600; color: var(--mist); font-size: .82rem; }
+.count.today { background: linear-gradient(135deg, var(--berry), var(--berry-2)); }
+.count.today .big { font-size: 1.9rem; color: var(--gold-soft); }
+
+.grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+@media (max-width: 560px) {
+  .grid { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .door.big { grid-column: 1 / -1; aspect-ratio: 16 / 7; }
+}
+.door { position: relative; display: block; width: 100%; aspect-ratio: 3 / 4; padding: 0; border: 0; background: none; cursor: pointer; perspective: 700px; font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
+.door:focus-visible { outline: 3px solid var(--snow); outline-offset: 4px; border-radius: 10px; }
+.door .inner { position: absolute; inset: 0; border-radius: 10px 10px 4px 4px; background: radial-gradient(circle at 50% 65%, #fff3c4, var(--gold) 55%, #b8862b); display: flex; align-items: flex-end; justify-content: center; padding: 0 6px 12%; color: var(--ink); font-weight: 800; font-size: .74rem; letter-spacing: .06em; text-transform: uppercase; text-align: center; }
+.door .leaf { position: absolute; inset: 0; border-radius: 10px 10px 4px 4px; transform-origin: left center; transition: transform .7s cubic-bezier(.3,.7,.2,1); background: linear-gradient(160deg, var(--berry-2), var(--berry)); border: 2px solid var(--gold); display: grid; place-items: center; box-shadow: 0 6px 14px rgba(0,0,0,.35); }
+.door:nth-child(even) .leaf { background: linear-gradient(160deg, var(--pine-2), var(--pine)); }
+.door .num { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.8rem, 6vw, 2.5rem); color: var(--gold-soft); line-height: 1; }
+.door .knob { position: absolute; right: 14%; top: 55%; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+.door .lock { position: absolute; left: 50%; bottom: 9%; width: 16px; height: 16px; transform: translateX(-50%); color: var(--gold-soft); opacity: 0; }
+.door.locked .leaf { filter: saturate(.5) brightness(.78); }
+.door.locked .lock { opacity: .9; }
+.door.open .leaf { transform: rotateY(-80deg); }
+.door.today::after { content: ""; position: absolute; inset: -5px; border-radius: 14px; border: 2px solid var(--gold); animation: pulse 2.2s ease-in-out infinite; pointer-events: none; }
+@keyframes pulse { 0%, 100% { opacity: .9; transform: scale(1); } 50% { opacity: .3; transform: scale(1.04); } }
+.door.shake { animation: shake .45s; }
+@keyframes shake { 20% { transform: translateX(-5px); } 40% { transform: translateX(5px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(3px); } }
+.door.big .leaf { background: linear-gradient(160deg, #c8923a, #8b5e14 55%, var(--berry)); border-width: 3px; border-color: var(--gold-soft); box-shadow: 0 0 22px rgba(230,182,80,.55), 0 6px 14px rgba(0,0,0,.35); }
+.door.big .num { font-size: clamp(2.4rem, 8vw, 3.4rem); color: var(--snow); }
+.door.big .inner { font-size: .9rem; }
+
+.progress { text-align: center; color: var(--mist); font-size: .9rem; margin: 26px 0 0; }
+footer { text-align: center; color: var(--mist); font-size: .85rem; margin-top: 8px; }
+
+.toast { position: fixed; z-index: 40; left: 50%; bottom: max(24px, env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 30px); opacity: 0; transition: .3s; max-width: min(92vw, 420px); background: var(--paper); color: var(--paper-ink); border-radius: 12px; padding: 12px 18px; box-shadow: 0 10px 30px rgba(0,0,0,.5); font-weight: 600; text-align: center; pointer-events: none; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+.modal { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; background: rgba(6,16,13,.78); padding: max(14px, env(safe-area-inset-top, 0px)) max(14px, env(safe-area-inset-right, 0px)) max(14px, env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left, 0px)); }
+.sheet { position: relative; width: min(660px, 100%); max-height: 100%; overflow: auto; background: var(--paper); color: var(--paper-ink); border-radius: 16px; padding: 30px 26px 28px; box-shadow: 0 20px 60px rgba(0,0,0,.6); animation: rise .35s ease-out; }
+@keyframes rise { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+.sheet .close { position: sticky; top: 0; float: right; margin: -14px -10px 0 8px; border: 1.5px solid var(--line); background: #fff; color: var(--paper-ink); border-radius: 999px; padding: 6px 14px; font: inherit; font-weight: 800; font-size: .85rem; cursor: pointer; }
+.sheet .close:focus-visible { outline: 3px solid var(--berry); outline-offset: 2px; }
+.sheet .tag { text-transform: uppercase; letter-spacing: .14em; font-size: .74rem; font-weight: 800; color: var(--paper-gold); margin: 0 0 4px; }
+.sheet h2 { font-family: var(--font-display); font-size: clamp(1.9rem, 6vw, 2.5rem); line-height: 1.1; margin: 0 0 16px; text-wrap: balance; color: var(--berry); }
+.sheet h3 { font-size: 1.02rem; margin: 22px 0 6px; }
+.sheet p { margin: 0 0 12px; max-width: 62ch; }
+.sheet ul, .sheet ol { margin: 0 0 12px; padding-left: 1.3rem; max-width: 62ch; }
+.sheet li { margin-bottom: 6px; }
+.sheet .note { background: #e5eee9; border-radius: 10px; padding: 12px 14px; font-size: .95rem; color: var(--paper-muted); }
+.sheet .letter p { font-size: 1.08rem; line-height: 1.7; }
+.sheet .sign { font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; color: var(--berry); margin-top: 18px; }
+.sheet .poem { font-family: var(--font-display); font-size: 1.28rem; line-height: 1.5; margin: 0 0 14px; }
+.sheet .poem p { margin: 0 0 14px; }
+.sheet details { border: 1.5px solid var(--line); border-radius: 10px; margin: 10px 0; background: #fff; }
+.sheet summary { cursor: pointer; padding: 10px 14px; font-weight: 800; }
+.sheet summary:focus-visible { outline: 3px solid var(--berry); outline-offset: 2px; border-radius: 10px; }
+.sheet details p { padding: 0 14px; margin: 0 0 12px; color: var(--berry); font-weight: 800; }
+.sheet .q { font-weight: 800; margin: 20px 0 4px; }
+.opt { display: block; width: 100%; text-align: left; padding: 11px 14px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; color: var(--paper-ink); font: inherit; margin-top: 8px; cursor: pointer; }
+.opt:focus-visible { outline: 3px solid var(--berry); outline-offset: 2px; }
+.opt.ok { background: var(--ok); border-color: var(--ok-line); }
+.opt.bad { background: var(--bad); border-color: var(--bad-line); }
+.why { font-size: .92rem; color: var(--paper-muted); margin: 8px 0 0; }
+.score { font-family: var(--font-display); font-size: 1.6rem; color: var(--berry); margin-top: 20px; }
+.check { display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; margin-bottom: 8px; cursor: pointer; }
+.check input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--berry); flex: none; }
+.check span { min-width: 0; }
+.check input:checked + span { text-decoration: line-through; color: var(--paper-muted); }
+.btn { border: 0; border-radius: 999px; padding: 11px 22px; background: var(--berry); color: #fff; font: inherit; font-weight: 800; cursor: pointer; margin-top: 8px; }
+.btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.sheet.xmas { border: 3px solid var(--gold); box-shadow: 0 0 40px rgba(230,182,80,.5), 0 20px 60px rgba(0,0,0,.6); }
+.sheet .bulbs { display: flex; justify-content: space-between; margin: 0 0 18px; }
+.sheet .bulbs i { width: 9px; height: 14px; border-radius: 50%; background: var(--gold); animation: twinkle 2.2s infinite; }
+.sheet .bulbs i:nth-child(3n+1) { background: var(--berry-2); animation-delay: .5s; }
+.sheet .bulbs i:nth-child(3n+2) { background: var(--pine-2); animation-delay: 1.2s; }
+#confetti { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 50; pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<div class="wrap">
+  <div class="lights" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="wire" aria-hidden="true"></div>
+
+  <header>
+    <p class="eyebrow">Dezembro em família</p>
+    <h1>Advento em Família</h1>
+    <p class="sub">Uma porta por dia, de 1 a 25 de dezembro. Cada porta abre a partir do próprio dia e guarda um presente que não se compra.</p>
+    <div class="count" id="count" role="status"></div>
+  </header>
+
+  <main>
+    <div class="grid" id="grid"></div>
+    <p class="progress" id="progress"></p>
+  </main>
+  <footer>Feito com carinho para esta família.</footer>
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="mtitle">
+    <button type="button" class="close" id="close">Fechar</button>
+    <div id="mbulbs"></div>
+    <p class="tag" id="mtag"></p>
+    <h2 id="mtitle"></h2>
+    <div id="mbody"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ---------- Conteúdo dos 25 presentes ---------- */
+function riddles(list) {
+  return list.map(function (r, i) {
+    return '<h3>Charada ' + (i + 1) + '</h3><p>' + r.q + '</p><details><summary>Ver a resposta</summary><p>' + r.a + '</p></details>';
+  }).join('');
+}
+function prompts(title, items) {
+  return (title ? '<h3>' + title + '</h3>' : '') + '<ul>' + items.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>';
+}
+
+var QUIZ = [
+  { q: 'Que animais puxam o trenó do Pai Natal?', o: ['Cavalos', 'Renas', 'Cães husky'], a: 1, why: 'Segundo a tradição, são renas que voam pelo céu na noite de Natal.' },
+  { q: 'Como se chama a ceia de Natal portuguesa, na noite de 24?', o: ['Consoada', 'Ceia de Reis', 'Magusto'], a: 0, why: 'A consoada reúne a família à mesa na noite de 24 de dezembro.' },
+  { q: 'Que bolo em forma de coroa, com fruta cristalizada, é típico do Natal em Portugal?', o: ['Pão de ló', 'Bolo-rei', 'Bolo de bolacha'], a: 1, why: 'O bolo-rei chega à mesa no Natal e fica por lá até ao Dia de Reis.' },
+  { q: 'Como se chama a planta de folhas vermelhas conhecida como flor de Natal?', o: ['Poinsétia', 'Orquídea', 'Hortênsia'], a: 0, why: 'A poinsétia fica vermelha quando os dias encurtam, por isso aparece em todo o lado em dezembro.' },
+  { q: 'Em que país nasceu a tradição do calendário do Advento?', o: ['Alemanha', 'Brasil', 'Japão'], a: 0, why: 'Os primeiros calendários do Advento impressos surgiram na Alemanha, há mais de cem anos.' }
+];
+
+function initQuiz(root) {
+  var score = 0, done = 0;
+  var box = root.querySelector('#quiz');
+  box.innerHTML = QUIZ.map(function (q, qi) {
+    return '<div class="qb" data-q="' + qi + '"><p class="q">' + (qi + 1) + '. ' + q.q + '</p>' +
+      q.o.map(function (o, oi) { return '<button type="button" class="opt" data-o="' + oi + '">' + o + '</button>'; }).join('') +
+      '<p class="why" hidden></p></div>';
+  }).join('') + '<p class="score" id="score" hidden></p>';
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest('.opt');
+    if (!b) return;
+    var blk = b.closest('.qb');
+    if (blk.dataset.done) return;
+    blk.dataset.done = '1';
+    var q = QUIZ[+blk.dataset.q];
+    var chosen = +b.dataset.o;
+    blk.querySelectorAll('.opt').forEach(function (x, i) {
+      if (i === q.a) x.classList.add('ok');
+      else if (i === chosen) x.classList.add('bad');
+    });
+    if (chosen === q.a) score++;
+    var w = blk.querySelector('.why');
+    w.textContent = q.why; w.hidden = false;
+    done++;
+    if (done === QUIZ.length) {
+      var s = box.querySelector('#score');
+      s.hidden = false;
+      s.textContent = 'Resultado: ' + score + ' de ' + QUIZ.length + (score === QUIZ.length ? '. Perfeito!' : score >= 3 ? '. Muito bem!' : '. Boa tentativa, vale a pena repetir à mesa.');
+    }
+  });
+}
+
+var VESPERA = [
+  'Ligar ou enviar uma mensagem a alguém que está longe',
+  'Arrumar a sala e acender as luzes da árvore',
+  'Pôr a mesa juntos, com um lugar simbólico para quem não pode estar',
+  'Fazer um chocolate quente para todos',
+  'Cada pessoa escreve um desejo para o próximo ano e fecha-o num envelope',
+  'Ler em voz alta a história do Duende que perdeu o gorro',
+  'Antes de dormir, dizer a cada pessoa uma coisa boa do dia'
+];
+function initVespera(root) {
+  var key = 'advento-vespera-v1';
+  var saved = [];
+  try { saved = JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) {}
+  var box = root.querySelector('#vespera');
+  box.innerHTML = VESPERA.map(function (t, i) {
+    return '<label class="check"><input type="checkbox" data-i="' + i + '"' + (saved.indexOf(i) > -1 ? ' checked' : '') + '><span>' + t + '</span></label>';
+  }).join('');
+  box.addEventListener('change', function () {
+    var on = [];
+    box.querySelectorAll('input').forEach(function (c, i) { if (c.checked) on.push(i); });
+    try { localStorage.setItem(key, JSON.stringify(on)); } catch (e) {}
+  });
+}
+
+var DAYS = [
+  { n: 1, tipo: 'Mensagem', titulo: 'Começa a magia', html:
+    '<p>Querida família,</p><p>Hoje abre-se a primeira porta. Durante os próximos 25 dias, haverá um presente por dia: uma história, uma charada, um desafio, uma conversa. Nada disto se compra e nada disto precisa de preparação. Só precisa de vocês, juntos, durante dez minutos.</p><p>Há uma regra simples: abram a porta do dia todos ao mesmo tempo, à mesa do jantar ou ao pequeno-almoço. Se um dia correr mal e ficar por abrir, não faz mal. As portas esperam por vocês.</p><p>Que estes dias sejam leves, divertidos e cheios de riso. A magia começa agora.</p>' },
+
+  { n: 2, tipo: 'Charada', titulo: 'Duas adivinhas para aquecer', html:
+    '<p>Para todos as idades. Quem acertar primeiro ganha o direito de escolher a música do jantar.</p>' + riddles([
+      { q: 'Sou branco, caio do céu sem fazer barulho e, quando me juntas, apareço no jardim com nariz de cenoura. Quem sou?', a: 'A neve (e o boneco de neve que ela dá).' },
+      { q: 'Tenho luzes mas não sou candeeiro, tenho bolas mas não jogo futebol, tenho uma estrela lá no alto e vivo dentro de casa só em dezembro. Quem sou?', a: 'A árvore de Natal.' }
+    ]) },
+
+  { n: 3, tipo: 'Desafio', titulo: 'O desenho misterioso', html:
+    '<p>Cinco minutos, uma folha e lápis para cada um.</p><ol><li>Cada pessoa desenha em segredo algo de Natal: um objeto, um animal, uma cena.</li><li>Quando acabarem, mostram o desenho ao grupo, que tenta adivinhar o que é.</li><li>Quem desenhou pode dar uma pista, mas só uma.</li></ol><p><strong>Versão difícil:</strong> desenhar com a mão com que normalmente não escrevem.</p><p class="note">Final feliz: escolham o desenho mais bonito (ou mais engraçado) e colem-no no frigorífico. Ou tirem-lhe uma fotografia e enviem a alguém que está longe.</p>' },
+
+  { n: 4, tipo: 'História', titulo: 'O Duende que perdeu o gorro', html:
+    '<p>Na oficina do Polo Norte, o duende Tomás acordou sem o gorro. Era um gorro verde, com um guizo que tocava sempre que ele ria. Procurou debaixo da cama, dentro das botas, no pote dos botões. Nada.</p><p>Sem o gorro, Tomás sentia a cabeça fria e o guizo não tocava. Foi perguntar à rena Estela, que o tinha visto na véspera. "Voou com o vento até ao pinheiro grande", disse ela.</p><p>Tomás correu pela neve. O gorro estava mesmo lá, pendurado num ramo, mas não estava vazio. Lá dentro dormia um pintarroxo, todo encolhido contra o frio.</p><p>Tomás ficou parado. Pensou no guizo, na cabeça gelada, no gorro de que tanto gostava. Depois sorriu baixinho, para não acordar a ave, e voltou para a oficina de cabeça descoberta.</p><p>Nessa noite, fez um gorro novo, com um guizo novo. Quando o pôs na cabeça, o guizo tocou logo, mais alto do que nunca.</p><h3>Para conversar</h3>' + prompts('', ['Porque achas que o guizo tocou tão alto?', 'Já deste uma coisa tua a alguém? Como te sentiste?']) },
+
+  { n: 5, tipo: 'Reflexão', titulo: 'A tradição preferida', html:
+    '<p>Sentem-se à volta da mesa e respondam à vez, sem pressa e sem interromper.</p>' + prompts('', [
+      'Qual é a tua tradição de Natal preferida, e porquê?',
+      'Qual é a tua memória de Natal mais antiga?',
+      'Que tradição nova gostavas de começar este ano?',
+      'Há uma tradição que vem dos avós ou dos bisavós? Quem a conhece melhor conta a história.'
+    ]) + '<p class="note">Escrevam a tradição nova num papel e guardem-na. No dia 24, é altura de a pôr em prática.</p>' },
+
+  { n: 6, tipo: 'Mensagem', titulo: 'Um abraço de São Nicolau', html:
+    '<p>Hoje é dia de São Nicolau, um bispo que ficou famoso por oferecer presentes em segredo a quem mais precisava. Muitas tradições do Natal nasceram dessa ideia: dar sem esperar nada em troca.</p><p>O teu presente de hoje não tem embrulho. São três gestos pequenos:</p><ol><li>Dá um abraço demorado a cada pessoa da casa.</li><li>Agradece a alguém por uma coisa concreta que fez esta semana.</li><li>Faz hoje uma tarefa que normalmente é de outra pessoa.</li></ol><p>Os gestos pequenos são os que mais se lembram.</p>' },
+
+  { n: 7, tipo: 'Desafio', titulo: 'Três coisas boas', html:
+    '<p>Hoje, cada pessoa diz <strong>três coisas boas</strong> sobre cada um dos outros. Uma por uma, olhando para essa pessoa.</p><h3>Regras</h3><ul><li>Tem de ser verdade e tem de ser específico. "És simpático" é bom, "ajudaste-me com os trabalhos na terça" é ainda melhor.</li><li>A pessoa que ouve só pode dizer "obrigado".</li><li>Não vale piadas disfarçadas.</li></ul><p class="note">Se estiverem muitos à mesa, façam por rondas: hoje a primeira metade da família, amanhã a segunda.</p>' },
+
+  { n: 8, tipo: 'Curiosidade', titulo: 'O Natal pelo mundo', html:
+    '<p>Em cada país, o Natal tem o seu jeito. Eis seis exemplos.</p><ul><li><strong>Portugal:</strong> a consoada de 24 tem bacalhau com todos e, em algumas aldeias, a mesa fica posta depois da ceia para as almas dos que já partiram. O bolo-rei chega logo a seguir.</li><li><strong>Alemanha:</strong> é a terra dos calendários do Advento e dos mercados de Natal, com vinho quente e biscoitos de especiarias.</li><li><strong>Suécia:</strong> a 13 de dezembro celebra-se Santa Luzia, com raparigas de coroa de velas que levam luz à noite mais escura.</li><li><strong>Islândia:</strong> na véspera de Natal oferecem-se livros e passa-se a noite a ler, com chocolate. Chama-se "a enxurrada de livros de Natal".</li><li><strong>Japão:</strong> muitas famílias comem frango frito no Natal, uma tradição que ganhou força nos anos 70.</li><li><strong>Austrália:</strong> é verão, e há quem celebre na praia.</li></ul><p class="note">Qual destes costumes gostariam de experimentar? Escolham um e tentem este ano.</p>' },
+
+  { n: 9, tipo: 'Charada', titulo: 'Três enigmas para crescidos', html:
+    '<p>Estas são mais difíceis. Os adultos têm uma pequena desvantagem: os miúdos têm mais imaginação.</p>' + riddles([
+      { q: 'Quanto mais me acendes, mais me gasto. Ilumino a mesa na consoada e, quando me apagas, deixo cheiro no ar. Quem sou?', a: 'A vela.' },
+      { q: 'Tenho agulhas mas não coso, tenho enfeites mas não me visto, estou em casa mas tenho raízes na floresta. Quem sou?', a: 'O pinheiro de Natal.' },
+      { q: 'Quanto mais dás, mais tens. Ninguém te consegue embrulhar, mas todos gostam de te receber. O que és?', a: 'O carinho (ou a alegria, ou o riso). Aceitem qualquer destas.' }
+    ]) },
+
+  { n: 10, tipo: 'História', titulo: 'A Estrela que queria brilhar mais', html:
+    '<p>No céu havia milhões de estrelas e uma delas, pequenina, achava-se a mais apagada de todas. "Ninguém repara em mim", suspirava.</p><p>Um dia decidiu brilhar com toda a força. Esticou-se, puxou, esforçou-se tanto que ficou exausta, e a luz saiu torta e tremida. As outras estrelas até gostaram, mas ninguém lá em baixo ligou muito.</p><p>Nessa noite, uma criança debruçou-se à janela do quarto, como fazia todas as noites. Procurou o céu com os olhos e sorriu quando a encontrou.</p><p>"Ali está ela", sussurrou. "A minha estrelinha."</p><p>Era a pequenina. Para aquela criança, era a única que importava, porque era a que via da cama, todas as noites, antes de adormecer.</p><p>A estrela percebeu então que não precisava de brilhar mais. Precisava de brilhar para quem olhava para ela.</p><h3>Para conversar</h3>' + prompts('', ['Quem é a "estrela" de cada pessoa desta família?', 'Já te sentiste pequenino por não seres o melhor em alguma coisa? O que te ajudou?']) },
+
+  { n: 11, tipo: 'Desafio', titulo: 'Coro de Natal da família', html:
+    '<p>Hoje cantamos. Não precisa de ser bonito, só de ser juntos.</p><ol><li>Escolham uma canção que toda a gente conheça. "Noite Feliz" e "Jingle Bells" servem muito bem.</li><li><strong>Ronda 1:</strong> cantem em coro, o mais alto que conseguirem.</li><li><strong>Ronda 2:</strong> cada pessoa canta um verso, à vez.</li><li><strong>Ronda 3:</strong> cantem em sussurro, como se o bebé estivesse a dormir.</li><li><strong>Ronda 4:</strong> cantem como cantores de ópera, com direito a gestos dramáticos.</li></ol><p class="note">Se alguém tiver telemóvel à mão, gravem a ronda 4. Daqui a vinte anos vai ser o vídeo preferido da família.</p>' },
+
+  { n: 12, tipo: 'Reflexão', titulo: 'O melhor presente', html:
+    '<p>Hoje conversam sobre presentes. Mas não os do Natal: os que ficaram na memória.</p>' + prompts('', [
+      'Qual foi o melhor presente que já recebi? (Não tem de ter sido comprado.)',
+      'Qual foi o melhor presente que já dei?',
+      'Que presente posso dar este ano que não custa dinheiro? Tempo, uma tarefa, um convite para uma tarde só nossa?'
+    ]) + '<p class="note">Cada pessoa escolhe um "presente sem dinheiro" para oferecer a alguém da casa, e anota-o num papel. A entrega é no dia 25.</p>' },
+
+  { n: 13, tipo: 'Mensagem', titulo: 'Uma carta do Pai Natal', html:
+    '<p class="note">Para os adultos lerem em voz alta aos mais pequenos, com voz de Pai Natal, claro.</p><div class="letter"><p>Querido amigo, querida amiga,</p><p>Escrevo-te da minha secretária, com um chocolate quente ao lado e três duendes a discutir quem embrulha primeiro.</p><p>Quero que saibas que ando a ouvir coisas muito boas sobre ti. Os duendes contaram-me que tens ajudado em casa, que partilhas os teus brinquedos e que já tentaste ser mais paciente. Eu sei que nem sempre é fácil. Por isso estou tão orgulhoso.</p><p>Os meus presentes cabem no trenó, mas há outros que nunca cabem: um abraço, uma boa gargalhada e o tempo que a tua família passa contigo. Esses são mesmo os melhores. E esses tu já tens.</p><p>Até à noite de 24. Deixa a janela um bocadinho aberta e, se puderes, deixa uma bolacha para as renas.</p></div><p class="sign">Pai Natal</p>' },
+
+  { n: 14, tipo: 'Desafio', titulo: 'Missão secreta', html:
+    '<p>Hoje cada pessoa tem uma missão: <strong>fazer uma boa ação sem que ninguém descubra quem foi.</strong></p><h3>Ideias</h3><ul><li>Deixar um bilhete simpático debaixo da porta de um vizinho.</li><li>Fazer a cama de um irmão ou de uma irmã.</li><li>Lavar a loiça sem que ninguém peça.</li><li>Escrever uma mensagem bonita a um amigo ou a um professor.</li><li>Pôr uma moeda no mealheiro de alguém, com um bilhete anónimo.</li></ul><p>Ao jantar, cada pessoa pode tentar adivinhar o que os outros fizeram. Mas só revela quem quiser.</p><p class="note">Regra de ouro: ninguém pede agradecimentos. O prazer está em ficar calado.</p>' },
+
+  { n: 15, tipo: 'Quiz', titulo: 'Cinco perguntas de Natal', html:
+    '<p>Cada pessoa responde por si. No fim, comparem resultados.</p><div id="quiz"></div>', after: initQuiz },
+
+  { n: 16, tipo: 'História', titulo: 'O Presépio da Avó', html:
+    '<p>Todos os anos, a avó Rosa montava o presépio na mesa da sala. Tinha musgo de verdade, uma ponte de cortiça e figuras que lhe tinham dado ao longo da vida. Mas havia uma que a neta Inês nunca percebeu: um pastorzinho de madeira, torto, com um braço mais curto do que o outro.</p><p>"Porque é que pões esse à frente de todos?", perguntou um dia.</p><p>A avó pegou nele com as duas mãos. "Foi o meu pai que o fez. Com uma faca e um bocado de ramo, nas noites antes do Natal. Não era bom a esculpir. Cortava-se, ria-se, recomeçava."</p><p>Inês olhou melhor. Via agora os dedos feitos à pressa, o cajado que quase partia.</p><p>"Os outros são mais bonitos", disse a avó. "Este é o que tem o meu pai lá dentro."</p><p>Nesse ano, Inês pediu para ser ela a pôr o pastor no lugar. E quando o fez, percebeu que algumas coisas ficam perfeitas precisamente por não o serem.</p><h3>Para conversar</h3>' + prompts('', ['Há na vossa casa um objeto "torto" que vale mais do que parece?', 'De quem é e que história tem?']) },
+
+  { n: 17, tipo: 'Receita', titulo: 'Biscoitos de canela', html:
+    '<p>Para cerca de 30 biscoitos. Todos podem ajudar. A parte do forno é para adultos.</p><h3>Ingredientes</h3><ul><li>250 g de farinha</li><li>100 g de manteiga à temperatura ambiente</li><li>100 g de açúcar</li><li>1 ovo</li><li>2 colheres de chá de canela em pó</li><li>1 colher de chá de fermento</li><li>1 pitada de sal</li><li>Raspa de 1 laranja (opcional)</li></ul><h3>Preparação</h3><ol><li>Liguem o forno a 180 °C.</li><li>Misturem a manteiga com o açúcar até ficar cremoso.</li><li>Juntem o ovo e a raspa de laranja.</li><li>Peneirem a farinha com a canela, o fermento e o sal, e juntem tudo até fazer uma massa.</li><li>Deixem a massa descansar 30 minutos no frigorífico.</li><li>Estendam com cerca de 5 mm de espessura e cortem com formas de Natal.</li><li>Cozam num tabuleiro forrado com papel vegetal, 10 a 12 minutos, até ficarem dourados nas bordas.</li><li>Deixem arrefecer antes de comer. O cheiro vai ser difícil de ignorar.</li></ol><p class="note">Se sobrarem, guardem alguns numa lata para o dia 24.</p>' },
+
+  { n: 18, tipo: 'Desafio', titulo: 'Mímica de Natal', html:
+    '<p>Jogo clássico. Uma pessoa representa sem falar e os outros adivinham. Quem acerta, ganha um ponto e passa a ser o próximo a representar.</p><h3>Ideias para sortear</h3><ul><li><strong>Ações:</strong> embrulhar um presente, enfeitar a árvore, tentar subir à chaminé, tirar o bolo-rei do forno.</li><li><strong>Personagens:</strong> o boneco de neve que derrete, um duende a fazer brinquedos, um pastor a ver a estrela, uma rena cansada.</li><li><strong>Situações:</strong> o trenó fora de controlo, o Pai Natal preso na chaminé, o gato a atacar a árvore.</li></ul><p><strong>Variante difícil:</strong> representar de olhos fechados.</p><p class="note">Os mais pequenos podem usar sons e os mais crescidos só gestos.</p>' },
+
+  { n: 19, tipo: 'Reflexão', titulo: 'Pelo que estamos gratos?', html:
+    '<p>Antes do Natal chegar, vale a pena parar e olhar para trás.</p>' + prompts('', [
+      'Qual foi o momento mais feliz deste ano?',
+      'Que pessoa me ajudou mais, e já lhe disse obrigado?',
+      'Que coisa pequena do dia a dia me faz bem e normalmente nem noto?'
+    ]) + '<h3>Jarro de gratidão</h3><p>Cada pessoa escreve três coisas em papelinhos dobrados e põe-nos num frasco. No dia 25, abrem o frasco e leem em voz alta, à vez.</p>' },
+
+  { n: 20, tipo: 'Mensagem', titulo: 'Poema: Esta casa', html:
+    '<p>Um poema original, escrito para esta família.</p><div class="poem"><p>Há casas feitas de pedra,<br>há casas feitas de cal;<br>a nossa é feita de vozes<br>e de um riso sem igual.</p><p>Tem portas que batem sempre,<br>tem chinelos pelo chão,<br>tem panelas que cantam cedo<br>e mãos que nunca se vão.</p><p>Tem discussões pequeninas<br>que se resolvem num abraço,<br>tem histórias repetidas<br>que são o nosso compasso.</p><p>E no Natal, quando o frio<br>vem bater ao portão,<br>a casa acende uma luz<br>que mora no coração.</p></div><p class="note">Desafio: cada pessoa acrescenta uma estrofe de quatro versos sobre a sua parte preferida da casa.</p>' },
+
+  { n: 21, tipo: 'Curiosidade', titulo: 'A noite mais longa', html:
+    '<p>Por volta de 21 de dezembro, no hemisfério norte, é o <strong>solstício de inverno</strong>. É o dia mais curto e a noite mais longa do ano. A partir de amanhã, a luz começa a ganhar tempo, minuto a minuto.</p><p>Há milhares de anos que os povos celebram este momento. Muitas festas de Natal têm raízes nesta ideia: acender luz quando a escuridão é maior, para lembrar que ela vai voltar.</p><h3>Pequeno ritual para esta noite</h3><ol><li>Apaguem todas as luzes da sala.</li><li>Acendam uma vela no centro da mesa.</li><li>Fiquem dois minutos em silêncio, só a olhar para a chama.</li><li>Cada pessoa diz um desejo para a luz que volta, em voz baixa.</li></ol>' },
+
+  { n: 22, tipo: 'Desafio', titulo: 'Um postal para quem está longe', html:
+    '<p>Hoje cada pessoa escreve um postal a alguém que não vai estar com vocês no Natal: um avô, um primo, um amigo, um professor.</p><h3>Uma receita simples</h3><ul><li>Começa com uma memória que tens dessa pessoa.</li><li>Diz uma coisa que gostas nela.</li><li>Termina com uma pergunta, para que ela te responda.</li></ul><p>Os mais pequenos podem fazer um desenho. Os maiores podem escrever à mão, que sabe sempre melhor do que uma mensagem.</p><p class="note">Se não houver tempo de o postal chegar pelo correio, tirem-lhe uma fotografia e enviem-no por mensagem. O abraço chega na mesma.</p>' },
+
+  { n: 23, tipo: 'História', titulo: 'A noite em que os brinquedos acordaram', html:
+    '<p>Quando a casa adormeceu, o urso Bernardo abriu um olho. Depois abriu o outro. Ao lado, o comboio de madeira espreguiçou-se e a boneca de trapos sentou-se na prateleira.</p><p>"Falta um dia para o Natal", sussurrou o Bernardo. "E se nós também déssemos um presente às crianças?"</p><p>Pensaram muito. O comboio ofereceu-se para levar o medo do escuro. A boneca prometeu guardar todos os segredos. O urso disse que ficaria sempre quentinho para quem precisasse de um abraço.</p><p>No fim, a boneca perguntou: "E qual é o presente que elas mais querem?"</p><p>Ninguém sabia. Até que o pião, que andava sempre a rodar, parou e disse devagar: "Acho que querem brincar connosco. Mas com todos à volta, a rir."</p><p>De manhã, a criança encontrou os brinquedos em círculo no chão, como se esperassem por alguma coisa. Sem saber porquê, sentou-se no meio deles.</p><h3>Missão de hoje</h3><p>Escolham um jogo ou brinquedo e brinquem todos juntos durante meia hora. Sem telemóveis.</p>' },
+
+  { n: 24, tipo: 'Especial', titulo: 'A noite de véspera', html:
+    '<p>É hoje. Este é um pequeno ritual para a vossa noite, para fazerem juntos, à vossa maneira e ao vosso ritmo. Marquem o que já está feito.</p><div id="vespera"></div><p class="note">O envelope com os desejos guarda-se num sítio seguro. No próximo Natal, é a primeira coisa a abrir. Vão ficar surpreendidos com o que cada um desejou.</p><p>Boa noite de véspera. Amanhã é Natal.</p>', after: initVespera },
+
+  { n: 25, tipo: 'Natal', titulo: 'Feliz Natal, família', special: true, html:
+    '<div class="letter"><p>Querida família,</p><p>Chegámos. Vinte e cinco portas depois, está aqui o Natal.</p><p>Espero que, ao longo destes dias, tenham tido pequenos momentos só vossos. Uma gargalhada a meio da mímica, uma história lida em voz baixa, uma vela acesa na noite mais longa do ano. As melhores partes nunca estiveram dentro das portas. Estavam à volta da mesa.</p><p>Nem sempre é fácil estarmos todos. Há cadeiras vazias, saudades que doem, anos mais pesados do que outros. Se hoje há alguém que não está convosco, está também nesta noite, em cada história repetida, em cada receita que a família não deixa morrer.</p><p>Por isso, antes de abrirem os presentes, façam uma última coisa. Olhem uns para os outros, devagar. Estes são os rostos de que se vão lembrar daqui a muitos anos. Digam a cada um, em voz alta: <strong>"Ainda bem que estás aqui."</strong></p><p>Guardem este dia. E guardem-se uns aos outros.</p><p>Feliz Natal, com todo o carinho.</p></div><p class="sign">Até para o ano, com mais portas.</p><button type="button" class="btn" id="moreConfetti">Mais confetti</button>', after: function (root) { root.querySelector('#moreConfetti').addEventListener('click', function () { confetti(); }); } }
+];
+
+/* ---------- Datas ---------- */
+var now = new Date();
+var YEAR = now.getFullYear();
+var avail = now.getMonth() === 11 ? Math.min(now.getDate(), 25) : 0;
+var pv = /^#teste-(\d{1,2})$/.exec(location.hash || '');
+if (pv) { avail = Math.min(25, +pv[1]); }
+
+function renderCount() {
+  var el = document.getElementById('count');
+  var m = now.getMonth(), d = now.getDate();
+  if (m === 11 && d === 25) {
+    el.className = 'count today';
+    el.innerHTML = '<span class="big">Hoje é Natal!</span>';
+    return;
+  }
+  if (m === 11 && d > 25) {
+    el.className = 'count';
+    el.innerHTML = '<span class="lbl">O Natal já passou<small>Guardem as memórias. Até para o ano!</small></span>';
+    return;
+  }
+  var target = new Date(YEAR, 11, 25);
+  var today0 = new Date(YEAR, m, d);
+  var days = Math.round((target - today0) / 86400000);
+  el.className = 'count';
+  el.innerHTML = '<span class="big">' + days + '</span><span class="lbl">' + (days === 1 ? 'dia' : 'dias') + ' para o Natal<small>' + (avail > 0 ? 'Hoje abre a porta ' + avail : 'O calendário começa a 1 de dezembro') + '</small></span>';
+}
+
+/* ---------- Estado guardado ---------- */
+var KEY = 'advento-abertas-' + YEAR;
+var opened = [];
+try { opened = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { opened = []; }
+function saveOpened() { try { localStorage.setItem(KEY, JSON.stringify(opened)); } catch (e) {} }
+
+/* ---------- Portas ---------- */
+var grid = document.getElementById('grid');
+var lockSvg = '<svg class="lock" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 9V7a5 5 0 0 0-10 0v2H5v12h14V9h-2zm-8 0V7a3 3 0 0 1 6 0v2H9z"/></svg>';
+var doors = {};
+DAYS.forEach(function (d) {
+  var b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'door' + (d.n === 25 ? ' big' : '');
+  b.innerHTML = '<span class="inner">' + d.tipo + '</span><span class="leaf"><span class="num">' + d.n + '</span><span class="knob"></span>' + lockSvg + '</span>';
+  b.addEventListener('click', function () { onDoor(d, b); });
+  grid.appendChild(b);
+  doors[d.n] = b;
+});
+
+function refresh() {
+  var count = 0;
+  DAYS.forEach(function (d) {
+    var b = doors[d.n];
+    var locked = d.n > avail;
+    var isOpen = !locked && opened.indexOf(d.n) > -1;
+    if (isOpen) count++;
+    b.classList.toggle('locked', locked);
+    b.classList.toggle('open', isOpen);
+    b.classList.toggle('today', !locked && !isOpen && d.n === avail);
+    b.setAttribute('aria-label', 'Porta ' + d.n + (locked ? ', ainda fechada' : isOpen ? ', aberta: ' + d.titulo : ', pronta a abrir'));
+  });
+  document.getElementById('progress').textContent = count + ' de 25 portas abertas';
+}
+
+var toastTimer;
+function toast(msg) {
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { t.classList.remove('show'); }, 3800);
+}
+
+var LOCKED_MSGS = [
+  'Ainda não é a hora! O Pai Natal está a embrulhar esta porta.',
+  'Calma, calma! Os duendes ainda estão a trabalhar neste presente.',
+  'Esta porta só abre no dia certo. Valerá a pena esperar!',
+  'Quase, quase! Mas o presente ainda está no trenó.'
+];
+function onDoor(d, b) {
+  if (d.n > avail) {
+    var diff = d.n - avail;
+    var base = LOCKED_MSGS[d.n % LOCKED_MSGS.length];
+    var extra = avail === 0 ? ' O calendário começa a 1 de dezembro.' : ' Falta' + (diff === 1 ? ' 1 dia.' : 'm ' + diff + ' dias.');
+    b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
+    toast(base + extra);
+    return;
+  }
+  if (opened.indexOf(d.n) === -1) { opened.push(d.n); saveOpened(); }
+  refresh();
+  openModal(d, b);
+}
+
+/* ---------- Janela do presente ---------- */
+var modal = document.getElementById('modal');
+var sheet = document.getElementById('sheet');
+var lastFocus = null;
+function openModal(d, trigger) {
+  lastFocus = trigger;
+  document.getElementById('mtag').textContent = 'Porta ' + d.n + ' · ' + d.tipo;
+  document.getElementById('mtitle').textContent = d.titulo;
+  document.getElementById('mbody').innerHTML = d.html;
+  sheet.classList.toggle('xmas', !!d.special);
+  document.getElementById('mbulbs').innerHTML = d.special ? '<div class="bulbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>' : '';
+  if (d.after) d.after(document.getElementById('mbody'));
+  modal.hidden = false;
+  sheet.scrollTop = 0;
+  document.getElementById('close').focus();
+  if (d.special) setTimeout(confetti, 350);
+}
+function closeModal() {
+  modal.hidden = true;
+  if (lastFocus) lastFocus.focus();
+}
+document.getElementById('close').addEventListener('click', closeModal);
+modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
+
+/* ---------- Neve ---------- */
+var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function snow() {
+  if (reduce) return;
+  var c = document.getElementById('snow'), x = c.getContext('2d');
+  var W, H, flakes = [];
+  function size() { W = c.width = window.innerWidth; H = c.height = window.innerHeight; }
+  size(); window.addEventListener('resize', size);
+  for (var i = 0; i < 70; i++) flakes.push({ x: Math.random(), y: Math.random(), r: 1 + Math.random() * 2.6, v: .25 + Math.random() * .7, p: Math.random() * 6.28 });
+  function tick() {
+    x.clearRect(0, 0, W, H);
+    x.fillStyle = 'rgba(244,247,245,.8)';
+    flakes.forEach(function (f) {
+      f.y += f.v / H * 1.6; f.p += .01;
+      if (f.y > 1.02) { f.y = -.02; f.x = Math.random(); }
+      x.beginPath();
+      x.arc(f.x * W + Math.sin(f.p) * 14, f.y * H, f.r, 0, 6.28);
+      x.fill();
+    });
+    requestAnimationFrame(tick);
+  }
+  tick();
+})();
+
+/* ---------- Confetti ---------- */
+var confettiRunning = false;
+function confetti() {
+  if (reduce || confettiRunning) return;
+  confettiRunning = true;
+  var c = document.getElementById('confetti'), x = c.getContext('2d');
+  c.width = window.innerWidth; c.height = window.innerHeight;
+  var colors = ['#e6b650', '#ab3342', '#7fd1a8', '#f4f7f5', '#f6df9c'];
+  var ps = [];
+  for (var i = 0; i < 160; i++) ps.push({
+    x: Math.random() * c.width, y: -20 - Math.random() * c.height * .5,
+    w: 6 + Math.random() * 6, h: 8 + Math.random() * 8,
+    vx: -1.5 + Math.random() * 3, vy: 2 + Math.random() * 3.5,
+    r: Math.random() * 6.28, vr: -.2 + Math.random() * .4,
+    col: colors[i % colors.length]
+  });
+  var t0 = performance.now();
+  (function frame(t) {
+    x.clearRect(0, 0, c.width, c.height);
+    ps.forEach(function (p) {
+      p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.col; x.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); x.restore();
+    });
+    if (t - t0 < 5000) requestAnimationFrame(frame);
+    else { x.clearRect(0, 0, c.width, c.height); confettiRunning = false; }
+  })(t0);
+}
+
+renderCount();
+refresh();
+</script>
+</body>
+</html>
